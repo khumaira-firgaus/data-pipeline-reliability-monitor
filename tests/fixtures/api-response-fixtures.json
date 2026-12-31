@@ -1,0 +1,267 @@
+[
+  {
+    "id": "FX-01",
+    "description": "Orders API success",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 200,
+      "body": {"status": 200},
+      "checked_at": "2026-12-01T08:00:00Z"
+    },
+    "expected": {"status": "HEALTHY", "error_code": null}
+  },
+  {
+    "id": "FX-02",
+    "description": "Inventory API success",
+    "input": {
+      "resource_id": "inventory_feed",
+      "http_status": 200,
+      "body": {"success": true},
+      "checked_at": "2026-12-01T08:00:00Z"
+    },
+    "expected": {"status": "HEALTHY", "error_code": null}
+  },
+  {
+    "id": "FX-03",
+    "description": "Supplier API success",
+    "input": {
+      "resource_id": "supplier_api",
+      "http_status": 200,
+      "body": {"status": "ok"},
+      "checked_at": "2026-12-01T08:00:00Z"
+    },
+    "expected": {"status": "HEALTHY", "error_code": null}
+  },
+  {
+    "id": "FX-04",
+    "description": "Unauthorized",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 401,
+      "body": {},
+      "checked_at": "2026-12-01T08:15:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_401"}
+  },
+  {
+    "id": "FX-05",
+    "description": "Forbidden",
+    "input": {
+      "resource_id": "inventory_feed",
+      "http_status": 403,
+      "body": {},
+      "checked_at": "2026-12-01T08:15:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_403"}
+  },
+  {
+    "id": "FX-06",
+    "description": "Resource not found",
+    "input": {
+      "resource_id": "supplier_api",
+      "http_status": 404,
+      "body": {},
+      "checked_at": "2026-12-01T08:15:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_404"}
+  },
+  {
+    "id": "FX-07",
+    "description": "Rate limit exceeded",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 429,
+      "body": {},
+      "checked_at": "2026-12-01T08:30:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_429"}
+  },
+  {
+    "id": "FX-08",
+    "description": "Internal server error",
+    "input": {
+      "resource_id": "inventory_feed",
+      "http_status": 500,
+      "body": {},
+      "checked_at": "2026-12-01T08:30:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_500"}
+  },
+  {
+    "id": "FX-09",
+    "description": "Bad gateway",
+    "input": {
+      "resource_id": "supplier_api",
+      "http_status": 502,
+      "body": {},
+      "checked_at": "2026-12-01T08:30:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_502"}
+  },
+  {
+    "id": "FX-10",
+    "description": "Service unavailable",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 503,
+      "body": {},
+      "checked_at": "2026-12-01T08:45:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_503"}
+  },
+  {
+    "id": "FX-11",
+    "description": "Gateway timeout",
+    "input": {
+      "resource_id": "supplier_api",
+      "http_status": 504,
+      "body": {},
+      "checked_at": "2026-12-01T08:45:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "HTTP_504"}
+  },
+  {
+    "id": "FX-12",
+    "description": "Connection timeout",
+    "input": {
+      "resource_id": "orders_feed",
+      "transport_error": "TIMEOUT",
+      "checked_at": "2026-12-01T09:00:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "TIMEOUT"}
+  },
+  {
+    "id": "FX-13",
+    "description": "Network failure",
+    "input": {
+      "resource_id": "inventory_feed",
+      "transport_error": "NETWORK_ERROR",
+      "checked_at": "2026-12-01T09:00:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "NETWORK_ERROR"}
+  },
+  {
+    "id": "FX-14",
+    "description": "Malformed JSON",
+    "input": {
+      "resource_id": "supplier_api",
+      "http_status": 200,
+      "body": "{\"status\":",
+      "checked_at": "2026-12-01T09:00:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "INVALID_JSON"}
+  },
+  {
+    "id": "FX-15",
+    "description": "Missing response field",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 200,
+      "body": {"message": "Synthetic response"},
+      "checked_at": "2026-12-01T09:15:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "INVALID_RESPONSE"}
+  },
+  {
+    "id": "FX-16",
+    "description": "Empty response",
+    "input": {
+      "resource_id": "inventory_feed",
+      "http_status": 200,
+      "body": null,
+      "checked_at": "2026-12-01T09:15:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "INVALID_RESPONSE"}
+  },
+  {
+    "id": "FX-17",
+    "description": "Orders application failure",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 200,
+      "body": {"status": 500},
+      "checked_at": "2026-12-01T09:30:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "APPLICATION_ERROR"}
+  },
+  {
+    "id": "FX-18",
+    "description": "Inventory application failure",
+    "input": {
+      "resource_id": "inventory_feed",
+      "http_status": 200,
+      "body": {"success": false},
+      "checked_at": "2026-12-01T09:30:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "APPLICATION_ERROR"}
+  },
+  {
+    "id": "FX-19",
+    "description": "Supplier application failure",
+    "input": {
+      "resource_id": "supplier_api",
+      "http_status": 200,
+      "body": {"status": "error"},
+      "checked_at": "2026-12-01T09:30:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "APPLICATION_ERROR"}
+  },
+  {
+    "id": "FX-20",
+    "description": "Incorrect response field type",
+    "input": {
+      "resource_id": "inventory_feed",
+      "http_status": 200,
+      "body": {"success": "true"},
+      "checked_at": "2026-12-01T09:45:00Z"
+    },
+    "expected": {"status": "ERROR", "error_code": "INVALID_RESPONSE"}
+  },
+  {
+    "id": "FX-21",
+    "description": "Unknown resource",
+    "input": {
+      "resource_id": "unknown_feed",
+      "http_status": 200,
+      "body": {"status": 200},
+      "checked_at": "2026-12-01T10:00:00Z"
+    },
+    "expected": {"throws": "INVALID_RESOURCE"}
+  },
+  {
+    "id": "FX-22",
+    "description": "Invalid timestamp",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 200,
+      "body": {"status": 200},
+      "checked_at": "invalid-date"
+    },
+    "expected": {"throws": "INVALID_TIMESTAMP"}
+  },
+  {
+    "id": "FX-23",
+    "description": "Missing timestamp",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 200,
+      "body": {"status": 200}
+    },
+    "expected": {"throws": "INVALID_TIMESTAMP"}
+  },
+  {
+    "id": "FX-24",
+    "description": "Timezone conversion",
+    "input": {
+      "resource_id": "orders_feed",
+      "http_status": 200,
+      "body": "{\"status\":200}",
+      "checked_at": "2026-12-01T18:00:00+08:00"
+    },
+    "expected": {
+      "status": "HEALTHY",
+      "error_code": null,
+      "checked_at": "2026-12-01T10:00:00.000Z"
+    }
+  }
+]

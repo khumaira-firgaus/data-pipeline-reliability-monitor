@@ -1,0 +1,128 @@
+# ==========================================
+# Environment variables and credentials
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+credentials*.json
+service-account*.json
+secrets/
+.secrets/
+.netrc
+.npmrc
+
+# ==========================================
+# Production data and confidential records
+# ==========================================
+production/
+private/
+confidential/
+exports/
+data/raw/
+data/production/
+
+# ==========================================
+# Database dumps and backups
+# ==========================================
+backups/
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.zip
+*.7z
+*.zip
+
+# ==========================================
+# Supabase local configuration
+# ==========================================
+supabase/.temp/
+supabase/.branches/
+
+# ==========================================
+# Node.js and Deno
+# ==========================================
+node_modules/
+.deno/
+npm-debug.log*
+
+# ==========================================
+# Python
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ==========================================
+# Testing and generated output
+# ==========================================
+coverage/
+test-results/
+dist/
+build/
+*.log
+*.tmp
+
+# ==========================================
+# Local configuration
+# ==========================================
+config/local.*
+config/secrets.*
+
+# ==========================================
+# IDE and operating system
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Edge Function secrets
+/supabase/functions/.env.local
+
+# ==========================================
+# Portfolio publication safeguards
+# ==========================================
+
+# Raw technical testing evidence
+/docs/testing/*.txt
+/docs/testing/*.log
+
+# Local SQL editor snippets
+/supabase/snippets/
+
+# Internship material pending authorization
+/docs/case-study/
+
+# Power BI binary pending metadata review
+*.pbix
+
+# Additional credential and backup formats
+*.jks
+*.keystore
+*.crt
+*.cer
+*.tar
+*.tar.gz
+*.rar
+*.sqlite
+*.sqlite3
+*.db
+
+# Local Power BI temporary files
+*.pbix.tmp
+*.pbit
+*.abf
+
+# Additional local environment files
+.envrc
+*.env
+docker.env

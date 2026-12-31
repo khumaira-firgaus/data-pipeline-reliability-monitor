@@ -1,0 +1,4 @@
+resource_id,notification_type,reservation_status,reservation_count,avg_confirmation_seconds
+orders_feed,ERROR,CONFIRMED,1,12.81
+orders_feed,ERROR,INVALIDATED,1,
+orders_feed,RECOVERY,CONFIRMED,1,0.06

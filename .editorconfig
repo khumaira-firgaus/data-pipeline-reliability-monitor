@@ -1,0 +1,44 @@
+# Repository-wide EditorConfig
+root = true
+
+# Default formatting
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# PostgreSQL
+[*.sql]
+indent_size = 4
+
+# JavaScript and TypeScript
+[*.{js,mjs,ts,gs}]
+indent_size = 2
+
+# Python
+[*.py]
+indent_size = 4
+
+# PowerShell
+[*.ps1]
+indent_size = 4
+end_of_line = crlf
+
+# Windows command scripts
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Configuration files
+[*.{json,yaml,yml,toml}]
+indent_size = 2
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefiles
+[Makefile]
+indent_style = tab

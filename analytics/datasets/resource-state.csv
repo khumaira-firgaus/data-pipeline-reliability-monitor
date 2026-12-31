@@ -1,0 +1,4 @@
+resource_id,current_status,consecutive_failures,incident_number,last_checked_at,last_recovered_at
+inventory_feed,HEALTHY,0,0,2026-12-31 02:15:38.501+00,
+orders_feed,HEALTHY,0,2,2026-12-31 02:15:39.051+00,2026-12-31 02:15:39.051+00
+supplier_api,HEALTHY,0,0,2026-12-31 02:15:38.627+00,

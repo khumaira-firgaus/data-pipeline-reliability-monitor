@@ -1,0 +1,53 @@
+# Default text normalization
+* text=auto
+
+# Database source files
+*.sql text eol=lf
+
+# JavaScript and TypeScript
+*.js text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.gs text eol=lf
+
+# Python
+*.py text eol=lf
+
+# Configuration and data
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.csv text eol=lf
+*.jsonl text eol=lf
+.env.example text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+*.mmd text eol=lf
+*.svg text eol=lf
+
+# Automation scripts
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Docker
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+
+# Repository configuration
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.ico binary
